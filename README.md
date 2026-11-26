@@ -354,43 +354,6 @@ statement by any of the agencies, and use outside the US may be governed differe
 derived data carries no additional restrictions from this project. The code is MIT-licensed
 (see [LICENSE](LICENSE)).
 
-## What is not verified / limitations
-
-- **Published totals for 2024 and 2025** beyond institution counts were not found. 2025 is
-  checked against the Data Browser (which serves the 2025 Snapshot); 2024 only against
-  internal consistency and a Data Browser release that is a later vintage.
-- **The 2021 mismatch** with the FFIEC release and the CFPB Data Point is explained only as a
-  probable re-issue of the snapshot file; the FFIEC was not asked.
-- **Federal Register citations** in [docs/changes-over-time.md](docs/changes-over-time.md):
-  73 FR 63329 (2008 rate-spread rule) and 84 FR 649 (disclosure policy) were checked
-  against search results during the build; the 2015 rule, the 2017 amendments, the 2018
-  EGRRCPA rule and the 2020 threshold rule and its 2022 vacatur were cited from their standard
-  references and not re-opened.
-- **Tract vintages.** The switch to 2010 and 2020 census tracts is inferred from the data
-  (tract codes new in 2012 and 2022), not from FFIEC census-file documentation.
-- **Complaint matching** is by name and was reviewed by hand only for the medium tier and a
-  25-company sample of one high tier; the judgements in that review were not checked against
-  an ownership database. The lower tiers of matching are not suitable for analysis of single
-  small companies.
-- **RSSD ids for 2024-2025** come from earlier panels; a lender that changed charter or was
-  acquired after 2023 may carry a stale RSSD and FDIC certificate.
-- **`hmda_lar_core` does not re-create one reporting universe.** Coverage rules, reporter
-  thresholds and partial exemptions differ by year. The core table makes the codes comparable;
-  it does not make the populations comparable. Filters that help are in
-  [docs/changes-over-time.md](docs/changes-over-time.md).
-- **Pre-2018 data are a later vintage** than the figures first published each year (see 2012
-  and 2014 above). Which corrections the CFPB applied is not documented on its page.
-- **`record_id` is per release.** If the FFIEC re-issues a snapshot file, record ids may
-  change. Use `(activity_year, record_id)` only together with the file's SHA-256 in
-  `data/raw/manifest.json`.
-- **Runs.** The full pipeline was run on one macOS machine. CI runs lint, type checks, tests
-  and `validate --sample` on Ubuntu (first run on GitHub passed, 19 Nov 2026); the full
-  build has not been run on Linux or Windows.
-- **dbt** was not used (see Design choices), so the dbt-core / dbt-duckdb versions noted as
-  working on this machine were not exercised.
-- **The survey of existing datasets** in [Why](#why) (Hugging Face uploads, the CFPB's
-  HMDA_Data_Science_Kit) was not repeated for this README.
-
 ## Development
 
 ```bash
